@@ -103,3 +103,53 @@ func (f V1Framer) Unframe(pkg []byte) (Frame, error) {
 func NewV1Framer() Framer {
 	return new(V1Framer)
 }
+
+// V2Frame is the Nu-Link2 framing: seqno, 16-bit BE body length, body.
+type V2Frame []byte
+
+func (f V2Frame) SequenceNumber() byte { return f[0] }
+
+func (f V2Frame) BodyLength() int { return int(binary.BigEndian.Uint16(f[1:3])) }
+
+func (f V2Frame) Body() []byte { return f[3 : 3+f.BodyLength()] }
+
+func (f V2Frame) Command() (uint32, error) {
+	body := f.Body()
+	if len(body) < 4 {
+		return 0, ErrTooShortForCommand
+	}
+	return binary.LittleEndian.Uint32(body), nil
+}
+
+func (f V2Frame) Bytes() []byte { return []byte(f) }
+
+type V2Framer struct{}
+
+func (f V2Framer) FrameLength() int { return 64 }
+
+func (f V2Framer) MaxBodyLength() int { return 61 }
+
+func (f V2Framer) Frame(seqno byte, body []byte) (Frame, error) {
+	if len(body) > 61 {
+		return nil, ErrBodyLengthTooLong
+	}
+	buf := make([]byte, 64)
+	buf[0] = seqno
+	binary.BigEndian.PutUint16(buf[1:3], uint16(len(body)))
+	copy(buf[3:], body)
+	return V2Frame(buf), nil
+}
+
+func (f V2Framer) Unframe(pkg []byte) (Frame, error) {
+	if len(pkg) != 64 {
+		return nil, ErrFrameLengthIncorrect
+	}
+	if binary.BigEndian.Uint16(pkg[1:3]) > 61 {
+		return nil, ErrBodyLengthTooLong
+	}
+	return V2Frame(pkg), nil
+}
+
+func NewV2Framer() Framer {
+	return new(V2Framer)
+}
