@@ -15,7 +15,7 @@
 package main
 
 //import "github.com/erincandescent/nuvoprog/cmd"
-import "./cmd"
+import "github.com/mountaintom/nuvoprog/cmd"
 
 func main() {
 	cmd.Execute()

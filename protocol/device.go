@@ -46,6 +46,12 @@ var devices = map[uint32]*deviceConfig{
 		EPOut:     0x04,
 		EPIn:      0x83,
 	},
+	// Nu-Link2-Me (e.g. NuTiny-MS51FB V2.0), CMSIS-DAP/HID
+	0x04162004: &deviceConfig{
+		NewFramer: NewV2Framer,
+		EPOut:     0x07,
+		EPIn:      0x86,
+	},
 }
 
 type Device struct {

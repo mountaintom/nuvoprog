@@ -18,5 +18,5 @@ package all
 
 import (
 	//_ "github.com/erincandescent/nuvoprog/target/n76"
-	_ "../n76"
+	_ "github.com/mountaintom/nuvoprog/target/n76"
 )

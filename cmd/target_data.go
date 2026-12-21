@@ -27,8 +27,8 @@ import (
 
 	//"github.com/erincandescent/nuvoprog/ihex"
 	//"github.com/erincandescent/nuvoprog/target"
-	"../ihex"
-	"../target"
+	"github.com/mountaintom/nuvoprog/ihex"
+	"github.com/mountaintom/nuvoprog/target"
 )
 
 type TargetData struct {

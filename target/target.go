@@ -19,7 +19,7 @@ import (
 	"strings"
 
 	//"github.com/erincandescent/nuvoprog/protocol"
-	"../protocol"
+	"github.com/mountaintom/nuvoprog/protocol"
 )
 
 type Config interface {
