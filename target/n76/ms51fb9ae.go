@@ -18,8 +18,8 @@ import (
 
 	//"github.com/erincandescent/nuvoprog/protocol"
 	//"github.com/erincandescent/nuvoprog/target"
-	"../../protocol"
-	"../..//target"
+	"github.com/mountaintom/nuvoprog/protocol"
+	"github.com/mountaintom/nuvoprog/target"
 )
 
 var MS51FB9AE = &target.Definition{

@@ -20,7 +20,7 @@ import (
 	"fmt"
 
 	//"github.com/erincandescent/nuvoprog/target"
-	"../target"
+	"github.com/mountaintom/nuvoprog/target"
 	"github.com/spf13/cobra"
 )
 

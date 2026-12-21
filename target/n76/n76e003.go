@@ -18,8 +18,8 @@ import (
 
 	//"github.com/erincandescent/nuvoprog/protocol"
 	//"github.com/erincandescent/nuvoprog/target"
-	"../../protocol"
-	"../../target"
+	"github.com/mountaintom/nuvoprog/protocol"
+	"github.com/mountaintom/nuvoprog/target"
 )
 
 //go:generate enumer -type=BootSelect -trimprefix=BootFrom -transform=snake -json -text
